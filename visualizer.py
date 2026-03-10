@@ -38,7 +38,7 @@ def visualize_airline_network(
         type_=ChartType.SCATTER,
         symbol_size=lambda x: x[1],  # 使用传入的 size 值
         color="red",
-        label_opts=opts.LabelOpts(is_show=show_labels, color="black", font_size=10)
+        label_opts=opts.LabelOpts(is_show=show_labels, color="black", font_size=20)
     )
 
     # 添加航线（有向边）
@@ -46,7 +46,7 @@ def visualize_airline_network(
     line_data = []
     for r in routes:
         # 每条航线的权重可以通过重复添加或调整线宽来体现
-        for _ in range(r.weight):
+        for _ in range(int(r.weight)):
             line_data.append([r.src.name, r.dst.name])
 
     if line_data:  # 只有存在航线时才添加
@@ -54,12 +54,12 @@ def visualize_airline_network(
             "",
             line_data,
             type_=ChartType.LINES,
-            effect_opts=opts.EffectOpts(
-                symbol="arrow", 
-                symbol_size=6, 
-                color="blue", 
-                trail_length=0.2
-            ),
+            # effect_opts=opts.EffectOpts(  # 添加动画效果（箭头）
+            #     symbol="arrow", 
+            #     symbol_size=6, 
+            #     color="blue", 
+            #     trail_length=0.2
+            # ),
             linestyle_opts=opts.LineStyleOpts(
                 width=line_width,
                 opacity=line_opacity,
