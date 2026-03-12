@@ -19,8 +19,10 @@ def visualize_airline_network(
     注意：
         - 需提前安装：pip install pyecharts
         - pyecharts 内置中国地图数据（'china'）
+        - 生成的 HTML 会尽量填满浏览器窗口
     """
-    geo = Geo()
+    # 让图表填充整个页面（通过视口单位避免依赖 <html>/<body> 高度）
+    geo = Geo(init_opts=opts.InitOpts(width="100vw", height="100vh"))
     geo.add_schema(maptype="china", itemstyle_opts=opts.ItemStyleOpts(color="#f0f0f0"))
 
     # 逐个注册机场坐标（pyecharts 要求先注册坐标点）

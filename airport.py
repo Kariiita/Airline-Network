@@ -40,13 +40,6 @@ class Airport:
     def __repr__(self):
         return f"Airport('{self.name}', {self.city}, M={self.M:.2f})"
 
-    def reset_degrees(self):
-        """重置度数（用于多次构建网络前清理）"""
-        self.in_degree = 0
-        self.out_degree = 0
-        self.outgoing_routes.clear()
-        self.incoming_routes.clear()
-
     def add_init(self, airports: list, num_de_airline: int, routes: list):
         from .route import Route
 
@@ -109,10 +102,10 @@ class Airport:
             all_routes.append(route)
 
         # 模拟退火算法优化航线分布
-        T = 550
+        T = 100
         for step in range(total_step):
-            if T >= 0:
-                T -= 0.5
+            if T > 0:
+                T *= 0.99  # 温度衰减
 
             rand_route1 = all_routes[randint(0, len(all_routes) - 1)]
             rand_route2 = all_routes[randint(0, len(all_routes) - 1)]
